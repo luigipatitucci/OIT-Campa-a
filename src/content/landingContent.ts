@@ -6,8 +6,6 @@
 
 import type {
   LandingContent,
-  Benefit,
-  GuideStep,
 } from '../types';
 
 // ============================================================================

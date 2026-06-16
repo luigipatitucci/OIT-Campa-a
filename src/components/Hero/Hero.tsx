@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import {landingContent} from '../content/landingContent';
+import {landingContent} from '../../content/landingContent';
 import styles from './Hero.module.css';
 
 export default function Hero() {

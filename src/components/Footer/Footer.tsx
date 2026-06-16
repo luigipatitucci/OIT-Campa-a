@@ -4,7 +4,6 @@ import styles from './Footer.module.css';
 
 export default function Footer() {
   const { footer } = landingContent;
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className={styles.footerSection}>
