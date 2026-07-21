@@ -1,0 +1,12 @@
+# Robots.txt para Campaña de Formalización Laboral
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://registrarteconviene.ar/sitemap.xml
+
+# Disallow admin and private paths (if any in future)
+# Disallow: /admin/
+# Disallow: /api/private/

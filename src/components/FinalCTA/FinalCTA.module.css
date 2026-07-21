@@ -59,18 +59,13 @@
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  padding: 7px 16px;
-  background: rgba(140, 225, 100, 0.15);
   color: var(--color-success);
   font-size: 0.75rem;
   font-weight: 700;
   font-family: var(--font-heading);
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  border-radius: 0;
   margin-bottom: 24px;
-  border: 1px solid rgba(140, 225, 100, 0.25);
-  box-shadow: 0 2px 8px rgba(140, 225, 100, 0.15);
 }
 
 /* CTA Title */
@@ -92,7 +87,7 @@
 /* CTA Description */
 
 .ctaContainer p {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: rgba(255, 255, 255, 0.92);
   margin-bottom: 40px;
   line-height: 1.65;
@@ -212,16 +207,7 @@
   display: block;
   font-size: 0.9375rem;
   color: rgba(255, 255, 255, 0.75);
-  font-style: italic;
-  line-height: 1.6;
-  font-weight: 400;
-}
-
-.supportText {
-  display: block;
-  font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.75);
-  font-style: italic;
+  font-style: normal;
   line-height: 1.6;
   font-weight: 400;
 }

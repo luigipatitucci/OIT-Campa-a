@@ -19,15 +19,8 @@ export function useRevealOnScroll<T extends HTMLElement = HTMLDivElement>(
 
   const ref = useRef<T>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isMounted) return;
-    
     const element = ref.current;
     if (!element) return;
 
@@ -62,7 +55,7 @@ export function useRevealOnScroll<T extends HTMLElement = HTMLDivElement>(
     return () => {
       observer.disconnect();
     };
-  }, [isMounted, threshold, rootMargin, triggerOnce]);
+  }, [threshold, rootMargin, triggerOnce]);
 
   return { ref, isVisible };
 }

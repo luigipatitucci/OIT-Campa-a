@@ -28,7 +28,7 @@ export const landingContent: LandingContent = {
     },
     card: {
       icon: '🏠',
-      title: 'Menos que dos cafés al mes',
+      title: 'Más barato que dos cafés',
       description: 'Registrar a la persona que trabaja en tu hogar no tiene costo y mantener los aportes mensuales para su jubilación, ART y cobertura médica no se comparan con los beneficios que obtenés.',
       badge: 'Trámite 100% Online a través de la web de ARCA.',
     },
@@ -42,12 +42,12 @@ export const landingContent: LandingContent = {
         id: 1,
         icon: 'Cobertura-accidentes.svg',
         title: 'Cobertura ante accidentes',
-        description: 'La ART cubre a tu trabajadora ante accidentes en tu hogar o en el viaje. Evitás pagar tratamientos, médicos y sueldo de tu bolsillo.',
+        description: 'La ART cubre a tu trabajadora ante accidentes en tu hogar o en el viaje.',
       },
       {
         id: 2,
         icon: 'Marco-legal.svg',
-        title: 'Respaldo legal',
+        title: 'Marco legal',
         description: 'Evitás juicios laborales y reclamos por trabajo no registrado.',
       },
       {
@@ -66,7 +66,7 @@ export const landingContent: LandingContent = {
         id: 5,
         icon: 'Descuento-ganancias.svg',
         title: 'Descuento en Ganancias',
-        description: 'Podés descontar los aportes pagados del Impuesto a las Ganancias.',
+        description: 'Podés descontar los aportes y salarios pagados del Impuesto a las Ganancias.',
       },
       {
         id: 6,
@@ -83,8 +83,8 @@ export const landingContent: LandingContent = {
       {
         id: 8,
         icon: 'Marco-claro.svg',
-        title: 'Marco claro',
-        description: 'Registrar a tu trabajadora o trabajador te da claridad, orden y previsibilidad en la relación laboral.',
+        title: 'Transparencia',
+        description: 'Registrar a tu trabajadora o trabajador te da transparencia en la relación laboral.',
       },
       {
         id: 9,
@@ -97,7 +97,7 @@ export const landingContent: LandingContent = {
 
   registrationGuide: {
     title: 'Guía para registrar a tu trabajadora en el portal',
-    description: 'El proceso es completamente online, autogestionado y no requiere intermediarios.',
+    description: 'El proceso es completamente online, autogestionado y no requiere intermediarios. Como persona empleadora podés dar de alta la relación laboral, gestionar pagos, recibos de sueldo y licencias.',
     steps: [
       {
         number: 1,
@@ -107,7 +107,7 @@ export const landingContent: LandingContent = {
       {
         number: 2,
         title: 'Cargá los datos de la trabajadora o trabajador',
-        description: 'Apretá "COMENZAR ALTA" y a partir de ahí ingresá los datos de tu trabajadora o trabajador, el tipo de jornada (horas semanales, con o sin retiro), el salario pactado y la fecha de inicio del servicio.',
+        description: 'Apretá "COMENZAR ALTA" y a partir de ahí ingresá los datos de quien trabaja, domicilio del trabajo, el tipo de jornada, el salario pactado y la fecha de inicio del servicio.',
       },
       {
         number: 3,
@@ -117,14 +117,53 @@ export const landingContent: LandingContent = {
     ],
   },
 
+  myths: {
+    title: 'Mitos sobre la registración',
+    description: 'Hay algunas creencias muy comunes sobre la formalización del trabajo de casas que se alejan de la realidad. Descubrí por qué.',
+    items: [
+      {
+        id: 1,
+        front: '«Como la persona viene pocas horas por semana, no corresponde ni es necesario registrarla»',
+        back: {
+          label: 'Falso.',
+          text: '**No existe una cantidad mínima de horas para registrar a quien trabaja en tu casa.** No importa si trabaja dos horas por semana o todos los días, el costo del registro varía según las horas semanales de trabajo y puede hacerse a través del portal de casas particulares en ARCA.',
+        },
+      },
+      {
+        id: 2,
+        front: '«Las trabajadoras no quieren que las registren porque pierden la Asignación Universal por Hijo»',
+        back: {
+          label: 'Falso.',
+          text: '**La registración no impide al personal de casas particulares acceder a la Asignación Universal por Hijo (AUH)**, ni a la Asignación por Embarazo y la Asignación por Maternidad. Además, no se aplica el techo de Salario Mínimo Vital y Móvil para la asignación como ocurre en el caso del trabajo no registrado.',
+        },
+      },
+      {
+        id: 3,
+        front: '«Si registro a quien trabaja en mi casa, aumentan mis responsabilidades formales y asumo riesgos legales»',
+        back: {
+          label: 'Falso.',
+          text: 'Todo lo contrario. **Formalizar la relación laboral te protege de asumir riesgos legales.** El trabajo no registrado es ilegal y te expone a multas indemnizatorias. Además, el registro permite que la persona cuente con la cobertura de una aseguradora (ART) frente a potenciales accidentes, que incluye también el trayecto entre el domicilio y el lugar de trabajo.',
+        },
+      },
+      {
+        id: 4,
+        front: '«El trámite para registrar a quien trabaja en casa es engorroso y el costo es muy alto»',
+        back: {
+          label: 'Falso.',
+          text: '**El trámite es accesible y fácil de realizar a través de la página de ARCA.** El registro en sí no tiene costo y los aportes y contribuciones mensuales, que varían según la cantidad de horas trabajadas, son comparativamente bajos e incluyen el pago de obra social, jubilación y aseguradora (ART). Además, se pueden deducir del Impuesto a las Ganancias aportes y salarios, hasta el monto de la ganancia no imponible.',
+        },
+      },
+    ],
+  },
+
   calculator: {
     tag: 'Calculadora de Haberes',
     title: 'Calculadora de Haberes',
-    subtitle: 'Con esta calculadora podes estimar el costo de registrar a tu trabajadora o trabajador.',
+    subtitle: 'Ingresá la cantidad de horas semanales y obtené una estimación del costo mensual de los aportes.',
   },
 
   finalCTA: {
-    title: 'Empezá ahora.',
+    title: 'Da el paso hoy',
     description: 'Accedé al portal de ARCA para registrarla en menos de 10 minutos. Es online.',
     buttonText: 'Ir al portal de ARCA',
     buttonUrl: 'https://www.afip.gob.ar/casasparticulares/',
@@ -137,7 +176,7 @@ export const landingContent: LandingContent = {
     links: [
       {
         text: 'Política de Privacidad',
-        url: '#',
+        url: 'https://www.ilo.org/es/politica-de-privacidad',
       },
     ],
   },

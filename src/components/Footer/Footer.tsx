@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { landingContent } from '../../content/landingContent';
 import styles from './Footer.module.css';
 
@@ -15,12 +14,14 @@ export default function Footer() {
             {footer.links.map((link, index) => (
               <span key={index}>
                 {' '}
-                <Link
+                <a
                   href={link.url}
                   className={styles.footerLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {link.text}
-                </Link>
+                </a>
               </span>
             ))}
           </p>

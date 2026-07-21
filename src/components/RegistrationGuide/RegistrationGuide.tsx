@@ -1,33 +1,18 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import Image from 'next/image';
 import { landingContent } from '../../content/landingContent';
 import type { GuideStep } from '../../types';
 import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
+import { trackGuideSectionView } from '../../lib/analytics';
 import styles from './RegistrationGuide.module.css';
 
-// Step icons: Simple, institutional SVG icons
-const stepIcons: Record<number, React.ReactElement> = {
-  1: (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
-      <path d="M9 3V21M15 3V21M3 9H21M3 15H21" stroke="currentColor" strokeWidth="2"/>
-      <circle cx="12" cy="12" r="2" fill="currentColor"/>
-    </svg>
-  ),
-  2: (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M9 5H7C5.89 5 5 5.89 5 7V19C5 20.1 5.9 21 7 21H17C18.1 21 19 20.1 19 19V7C19 5.89 18.1 5 17 5H15" stroke="currentColor" strokeWidth="2"/>
-      <rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" strokeWidth="2"/>
-      <path d="M9 12H15M9 16H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    </svg>
-  ),
-  3: (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
-      <path d="M8 12L11 15L16 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  ),
+// Step icons: Custom icons for registration guide
+const stepIcons: Record<number, string> = {
+  1: 'Paso 1.svg', // Paso 1: Ingresá al portal
+  2: 'Paso 2.svg', // Paso 2: Cargá los datos
+  3: 'Paso 3.svg', // Paso 3: Confirmá el alta
 };
 
 interface StepCardProps {
@@ -45,7 +30,12 @@ function StepCard({ step, isLast, index, isVisible }: StepCardProps) {
       <div className={styles.stepLabel}>PASO {step.number}</div>
       <div className={styles.stepIconWrapper}>
         <div className={styles.stepIcon} aria-hidden="true">
-          {stepIcons[step.number]}
+          <Image
+            src={`/images/${stepIcons[step.number]}`}
+            alt=""
+            width={70}
+            height={70}
+          />
         </div>
       </div>
       {!isLast && <div className={styles.stepConnector} aria-hidden="true"></div>}
@@ -59,6 +49,13 @@ export default function RegistrationGuide() {
   const { registrationGuide } = landingContent;
   const { ref: headerRef, isVisible: headerVisible } = useRevealOnScroll<HTMLDivElement>({ threshold: 0.2 });
   const { ref: gridRef, isVisible: gridVisible } = useRevealOnScroll<HTMLDivElement>({ threshold: 0.1 });
+
+  // Track section view when it becomes visible
+  useEffect(() => {
+    if (gridVisible) {
+      trackGuideSectionView();
+    }
+  }, [gridVisible]);
 
   return (
     <section className={styles.registrationGuide} id="como-registrar">
@@ -98,6 +95,19 @@ export default function RegistrationGuide() {
               isVisible={gridVisible}
             />
           ))}
+        </div>
+        
+        <div className={`${styles.importantNotice} ${gridVisible ? styles.noticeReveal : ''}`}>
+          <div className={styles.noticeIcon} aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+              <path d="M12 8V12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              <circle cx="12" cy="16" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <p className={styles.noticeText}>
+            No te olvides de poner los domicilios reales de la persona que trabaja y de donde se realizan las tareas para que tenga validez la cobertura de riesgos de trabajo (ART).
+          </p>
         </div>
       </div>
     </section>

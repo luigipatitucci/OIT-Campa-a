@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { landingContent } from '../../content/landingContent';
+import { trackExternalLinkClick } from '../../lib/analytics';
 import styles from './StickyCTA.module.css';
 
 export default function StickyCTA() {
@@ -76,9 +77,9 @@ export default function StickyCTA() {
           rel="noopener noreferrer"
           className={styles.ctaButton}
           aria-label={`${hero.cta.text} - Botón de acceso rápido`}
+          onClick={() => trackExternalLinkClick(hero.cta.url, 'Sticky CTA')}
         >
           {hero.cta.text}
-          <span className={styles.buttonArrow} aria-hidden="true">→</span>
         </Link>
       </div>
     </div>

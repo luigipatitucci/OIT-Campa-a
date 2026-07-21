@@ -1,14 +1,14 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {landingContent} from '../../content/landingContent';
+import { trackHeroCTAClick } from '../../lib/analytics';
 import styles from './Hero.module.css';
 
 export default function Hero() {
   const { hero } = landingContent;
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     // Check prefers-reduced-motion
@@ -16,18 +16,23 @@ export default function Hero() {
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (prefersReducedMotion) {
-      setMounted(true);
-      return;
+    const heroSection = document.getElementById('hero');
+    if (heroSection) {
+      if (prefersReducedMotion) {
+        // No animation, show immediately
+        heroSection.classList.add(styles.mounted);
+      } else {
+        // Small delay for smooth animation
+        const timer = setTimeout(() => {
+          heroSection.classList.add(styles.mounted);
+        }, 50);
+        return () => clearTimeout(timer);
+      }
     }
-    
-    // Small delay to ensure smooth mount animation
-    const timer = setTimeout(() => setMounted(true), 50);
-    return () => clearTimeout(timer);
   }, []);
 
   return (
-    <header className={styles.heroSection} id="hero" suppressHydrationWarning>
+    <header className={styles.heroSection} id="hero">
       <div className={styles.heroBackground}>
         <Image
           src="/images/hero/hero-background.jpg"
@@ -40,24 +45,19 @@ export default function Hero() {
         <div className={styles.heroOverlay}></div>
       </div>
       
-      <div className={styles.heroContainer} suppressHydrationWarning>
+      <div className={styles.heroContainer}>
         <div className={styles.heroContent}>
-          <h1 
-            id="hero-headline"
-            className={`${mounted ? styles.reveal : ''}`}
-            suppressHydrationWarning
-          >
+          <h1 id="hero-headline">
             Registrar a quien<br />trabaja en tu casa<br />te conviene
           </h1>
           <p 
             id="hero-subheadline" 
-            className={`${styles.subheadline} ${mounted ? styles.reveal : ''} ${styles.revealDelay1}`}
-            suppressHydrationWarning
+            className={styles.subheadline}
           >
             {hero.subtitle}
           </p>
           
-          <div className={`${styles.heroActions} ${mounted ? styles.reveal : ''} ${styles.revealDelay2}`}>
+          <div className={styles.heroActions}>
             <div className={styles.heroCtaWrapper}>
               <Link
                 href={hero.cta.url}
@@ -65,14 +65,14 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className={styles.btnSuccessLg}
                 id="btn-hero-cta"
+                onClick={trackHeroCTAClick}
               >
                 {hero.cta.text}
-                <span className={styles.btnArrow} aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
           
-          <div className={`${styles.microBenefits} ${mounted ? styles.reveal : ''} ${styles.revealDelay2}`}>
+          <div className={styles.microBenefits}>
             <div className={styles.microBenefit}>
               <span className={styles.checkIcon} aria-hidden="true">▶</span>
               <span>Trámite online</span>
@@ -88,7 +88,7 @@ export default function Hero() {
           </div>
         </div>
         
-        <div className={`${styles.heroVisual} ${mounted ? styles.reveal : ''} ${styles.revealDelay3}`}>
+        <div className={styles.heroVisual}>
           <div className={styles.visualCard}>
             <div className={styles.cardBody}>
               <div className={styles.coffeeMetric} aria-hidden="true">

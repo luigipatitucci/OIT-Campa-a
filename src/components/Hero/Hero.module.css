@@ -21,7 +21,7 @@
 
 .backgroundImage {
   object-fit: cover;
-  object-position: center;
+  object-position: bottom;
 }
 
 /* Overlay for Readability - Editorial Directional Gradient + Vignette */
@@ -48,7 +48,7 @@
   grid-template-columns: 1.2fr 0.7fr;
   gap: 100px;
   align-items: center;
-  max-width: 1400px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 0 24px;
   position: relative;
@@ -74,7 +74,7 @@
   color: rgba(255, 255, 255, 0.95);
   margin-bottom: 40px;
   line-height: 1.7;
-  max-width: 560px;
+  max-width: 500px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
@@ -82,6 +82,7 @@
   display: flex;
   gap: 16px;
   margin-bottom: 28px;
+  align-items: flex-start;
 }
 
 .heroCtaWrapper {
@@ -156,6 +157,8 @@
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
+  margin-left: 0;
+  padding-left: 0;
 }
 
 .microBenefit {
@@ -170,7 +173,7 @@
 .checkIcon {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   width: 24px;
   height: 24px;
   color: var(--color-success);
@@ -297,20 +300,33 @@
               transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
+/* Trigger animations when mounted */
+.mounted .heroContent h1 {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.revealDelay1 {
+.mounted .subheadline {
+  opacity: 1;
+  transform: translateY(0);
   transition-delay: 0.1s;
 }
 
-.revealDelay2 {
+.mounted .heroActions {
+  opacity: 1;
+  transform: translateY(0);
   transition-delay: 0.2s;
 }
 
-.revealDelay3 {
+.mounted .microBenefits {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.mounted .heroVisual {
+  opacity: 1;
+  transform: translateY(0);
   transition-delay: 0.3s;
 }
 

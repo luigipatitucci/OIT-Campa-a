@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { landingContent } from '../../content/landingContent';
 import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
+import { trackFinalCTAClick } from '../../lib/analytics';
 import styles from './FinalCTA.module.css';
 
 export default function FinalCTA() {
@@ -12,9 +13,6 @@ export default function FinalCTA() {
   return (
     <section className={styles.finalCTASection}>
       <div ref={ref} className={`${styles.ctaContainer} ${isVisible ? styles.containerReveal : ''}`}>
-        <div className={styles.eyebrow}>
-          DA EL PASO HOY
-        </div>
         <h2>{finalCTA.title}</h2>
         <p>{finalCTA.description}</p>
         
@@ -40,9 +38,9 @@ export default function FinalCTA() {
             rel="noopener noreferrer"
             className={styles.ctaButton}
             id="btn-arca-portal"
+            onClick={trackFinalCTAClick}
           >
             {finalCTA.buttonText}
-            <span className={styles.buttonArrow} aria-hidden="true">→</span>
           </Link>
         </div>
         <span className={styles.supportText}>{finalCTA.supportText}</span>

@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
+import { trackCalculatorCalculate, trackCalculatorExternalLinkClick } from '../../lib/analytics';
 import styles from './CalculatorSection.module.css';
 
 interface CalculationResult {
@@ -11,12 +12,19 @@ interface CalculationResult {
   coffees: number;
 }
 
-const COFFEE_VALUE = 5500;
+const COFFEE_VALUE = 6300;
+const CALCULATOR_URL = 'https://sacra.org.ar/asesoramientov3/';
 
 const calculateAmount = (hours: number): number => {
   if (hours < 12) return 9006.78;
   if (hours >= 12 && hours < 16) return 14077.89;
   return 37571.05;
+};
+
+const getHourSegmentLabel = (hours: number): string => {
+  if (hours < 12) return 'Valor correspondiente a menos de 12 horas semanales.';
+  if (hours >= 12 && hours < 16) return 'Valor correspondiente a 12 a menos de 16 horas semanales.';
+  return 'Valor correspondiente a 16 horas semanales o más.';
 };
 
 const formatCurrency = (amount: number): string => {
@@ -32,6 +40,7 @@ export default function CalculatorSection() {
   const [hours, setHours] = useState<string>('');
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [error, setError] = useState<string>('');
+  const [calculationKey, setCalculationKey] = useState<number>(0);
   const { ref: headerRef, isVisible: headerVisible } = useRevealOnScroll<HTMLDivElement>({ threshold: 0.2 });
   const { ref: formRef, isVisible: formVisible } = useRevealOnScroll<HTMLFormElement>({ threshold: 0.1 });
 
@@ -68,13 +77,19 @@ export default function CalculatorSection() {
 
     // Cálculo
     const amount = calculateAmount(hoursNum);
-    const coffees = Math.round((amount / COFFEE_VALUE) * 10) / 10;
+    const coffees = amount / COFFEE_VALUE;
 
     setResult({
       hours: hoursNum,
       amount,
       coffees,
     });
+    
+    // Incrementar key para forzar re-animación
+    setCalculationKey(prev => prev + 1);
+    
+    // Track analytics
+    trackCalculatorCalculate(hoursNum, amount, coffees);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -87,10 +102,12 @@ export default function CalculatorSection() {
       <div className={styles.container}>
         <div ref={headerRef} className={`${styles.sectionHeader} ${headerVisible ? styles.headerReveal : ''}`}>
           <h2 className={styles.title}>
-            ¿Cuánto cuesta registrar a quien trabaja en tu casa?
+            ¿Cuál es el costo mensual de registrar?
           </h2>
           <p className={styles.description}>
-            Ingresá la cantidad de horas semanales y obtené una estimación del costo mensual de registración.
+            El costo mensual de tener registrada a la persona que trabaja en tu casa se traduce en los aportes jubilatorios, la contribución a la obra social y el pago de una aseguradora de riesgos de trabajo (ART). Se puede pagar fácilmente a través del portal de Casas Particulares.
+            <br /><br />
+            Ingresá la cantidad de <strong>horas semanales de trabajo</strong> para saber el <strong>costo por mes</strong> en concepto de aportes y contribuciones.
           </p>
         </div>
 
@@ -103,25 +120,10 @@ export default function CalculatorSection() {
             <div className={styles.badge}>
               ESTIMADOR DE COSTO
             </div>
-            
-            <div className={styles.rangeChips}>
-              <div className={styles.chip}>
-                <span className={styles.chipIcon}>🕐</span>
-                <span className={styles.chipText}>Menos de 12 hs</span>
-              </div>
-              <div className={styles.chip}>
-                <span className={styles.chipIcon}>🕓</span>
-                <span className={styles.chipText}>12 a menos de 16 hs</span>
-              </div>
-              <div className={styles.chip}>
-                <span className={styles.chipIcon}>🕗</span>
-                <span className={styles.chipText}>16 hs o más</span>
-              </div>
-            </div>
 
             <div className={styles.inputGroup}>
               <label htmlFor="hours-input" className={styles.label}>
-                Cantidad de horas semanales
+                Horas semanales de trabajo
               </label>
               <div className={styles.formRow}>
                 <input
@@ -149,7 +151,7 @@ export default function CalculatorSection() {
             )}
 
             {result && (
-              <div className={styles.resultSection}>
+              <div key={calculationKey} className={styles.resultSection}>
                 <div className={styles.resultDivider}></div>
                 
                 <div className={styles.coffeeVisualization}>
@@ -165,8 +167,8 @@ export default function CalculatorSection() {
                           key={`full-${i}`}
                           src="/images/Cafe.svg"
                           alt=""
-                          width={40}
-                          height={40}
+                          width={70}
+                          height={70}
                           className={styles.coffeeIcon}
                         />
                       );
@@ -178,13 +180,13 @@ export default function CalculatorSection() {
                         <div 
                           key="partial" 
                           className={styles.partialCoffeeWrapper}
-                          style={{ width: `${decimal * 40}px` }}
+                          style={{ width: `${decimal * 70}px` }}
                         >
                           <Image
                             src="/images/Cafe.svg"
                             alt=""
-                            width={40}
-                            height={40}
+                            width={70}
+                            height={70}
                             className={styles.coffeeIcon}
                           />
                         </div>
@@ -204,9 +206,13 @@ export default function CalculatorSection() {
                   </div>
                 </div>
                 
+                <div className={styles.segmentLabel}>
+                  <p>{getHourSegmentLabel(result.hours)}</p>
+                </div>
+                
                 <div className={styles.resultDisclaimer}>
                   <p>
-                    Estimación basada en aportes y contribuciones vigentes para personal de casas particulares.
+                    Estimación basada en aportes y contribuciones vigentes para personal de casas particulares. Si querés saber más o hacer un cálculo más completo, podés visitar la <a href={CALCULATOR_URL} target="_blank" rel="noopener noreferrer" className={styles.disclaimerLink} onClick={trackCalculatorExternalLinkClick}>calculadora de haberes diseñada con la asistencia de la OIT</a>.
                   </p>
                 </div>
               </div>

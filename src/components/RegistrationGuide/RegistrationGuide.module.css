@@ -164,20 +164,19 @@
   border-radius: 50%;
   color: var(--color-primary);
   margin: 0 auto 16px auto;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease;
   border: 2px solid rgba(30, 45, 190, 0.15);
 }
 
 .stepCard:hover .stepIcon {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-  color: var(--color-bg-white);
-  transform: scale(1.05);
   border-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, rgba(30, 45, 190, 0.1) 100%);
 }
 
-.stepIcon svg {
-  width: 32px;
-  height: 32px;
+.stepIcon img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
 }
 
 /* Step Connector Arrow (hidden on mobile) */
@@ -195,7 +194,7 @@
 /* Step Content */
 
 .stepTitle {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: var(--color-text-main);
   font-family: var(--font-heading);
   font-weight: 700;
@@ -209,6 +208,37 @@
   color: var(--color-text-muted);
   margin: 0;
   flex-grow: 1;
+}
+
+/* Important Notice */
+
+.importantNotice {
+  margin-top: 48px;
+  padding: 24px 28px;
+  background: rgba(30, 45, 190, 0.03);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.noticeIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.noticeText {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-main);
+  margin: 0;
+  font-weight: 500;
 }
 
 /* Reveal Animations */
@@ -249,6 +279,20 @@
   transform: translateY(0) !important;
 }
 
+/* Notice reveal animation */
+.importantNotice {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.85s;
+}
+
+.noticeReveal {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
 /* Sequential stagger for steps */
 .stepDelay0 {
   transition-delay: 0.4s;
@@ -265,7 +309,8 @@
 /* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .sectionHeader,
-  .stepCard {
+  .stepCard,
+  .importantNotice {
     opacity: 1;
     transform: none;
     transition: none;
@@ -311,6 +356,11 @@
 
   .stepCard {
     min-height: 320px;
+  }
+  
+  .importantNotice {
+    margin-top: 40px;
+    padding: 20px 24px;
   }
 }
 
@@ -365,15 +415,30 @@
     height: 72px;
   }
 
-  .stepIcon svg {
-    width: 28px;
-    height: 28px;
+  .stepIcon img {
+    width: 50px;
+    height: 50px;
   }
 
   .stepNumber {
     width: 32px;
     height: 32px;
     font-size: 1rem;
+  }
+  
+  .importantNotice {
+    margin-top: 36px;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  
+  .noticeIcon {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .noticeText {
+    font-size: 0.9375rem;
   }
 }
 
@@ -420,9 +485,9 @@
     height: 64px;
   }
 
-  .stepIcon svg {
-    width: 26px;
-    height: 26px;
+  .stepIcon img {
+    width: 46px;
+    height: 46px;
   }
 
   .stepNumber {
@@ -440,5 +505,24 @@
 
   .stepDescription {
     font-size: 0.9375rem;
+  }
+  
+  .importantNotice {
+    margin-top: 32px;
+    padding: 16px 18px;
+    gap: 12px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .noticeIcon {
+    width: 20px;
+    height: 20px;
+    margin-top: 0;
+  }
+  
+  .noticeText {
+    font-size: 0.875rem;
   }
 }

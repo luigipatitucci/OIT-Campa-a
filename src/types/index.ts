@@ -77,6 +77,25 @@ export interface CalculatorContent {
 }
 
 // ============================================================================
+// Myths Section Types
+// ============================================================================
+
+export interface Myth {
+  id: number;
+  front: string;
+  back: {
+    label: string;
+    text: string;
+  };
+}
+
+export interface MythsContent {
+  title: string;
+  description: string;
+  items: Myth[];
+}
+
+// ============================================================================
 // Final CTA Types
 // ============================================================================
 
@@ -111,6 +130,7 @@ export interface LandingContent {
   seo: SEOContent;
   hero: HeroContent;
   benefits: BenefitsContent;
+  myths: MythsContent;
   registrationGuide: RegistrationGuideContent;
   calculator: CalculatorContent;
   finalCTA: CTAContent;

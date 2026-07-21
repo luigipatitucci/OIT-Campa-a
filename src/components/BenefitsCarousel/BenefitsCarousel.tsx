@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { landingContent } from '../../content/landingContent';
 import type { Benefit } from '../../types';
 import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
+import { trackBenefitCardInteraction } from '../../lib/analytics';
 import styles from './BenefitsCarousel.module.css';
 
 // Order priority: Hierarchy by reading order only
@@ -16,23 +17,30 @@ const FEATURED_IDS = [1, 2, 9]; // Cobertura, Respaldo legal, Tranquilidad
 interface BenefitCardProps {
   benefit: Benefit;
   isFeatured: boolean;
+  index: number;
 }
 
-function BenefitCard({ benefit, isFeatured }: BenefitCardProps) {
+function BenefitCard({ benefit, isFeatured, index }: BenefitCardProps) {
   const featuredClass = isFeatured ? styles.featured : '';
+  const alternateClass = index % 2 === 0 ? styles.colorPrimary : styles.colorSuccess;
+  
+  const handleClick = () => {
+    trackBenefitCardInteraction(benefit.title);
+  };
   
   return (
     <article 
-      className={`${styles.benefitCard} ${featuredClass}`}
+      className={`${styles.benefitCard} ${featuredClass} ${alternateClass}`}
       tabIndex={0}
+      onClick={handleClick}
     >
       <div className={styles.cardContent}>
         <div className={styles.icon} aria-hidden="true">
           <Image
             src={`/images/benefits/${benefit.icon}`}
             alt=""
-            width={64}
-            height={64}
+            width={70}
+            height={70}
             priority={isFeatured}
           />
         </div>
@@ -47,6 +55,7 @@ export default function BenefitsCarousel() {
   const { benefits } = landingContent;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
+  const [isMounted, setIsMounted] = useState(false);
   
   const { ref: headerRef, isVisible: headerVisible } = useRevealOnScroll<HTMLDivElement>({ threshold: 0.2 });
 
@@ -58,8 +67,15 @@ export default function BenefitsCarousel() {
   const totalCards = orderedBenefits.length;
   const maxIndex = Math.max(0, totalCards - cardsPerView);
 
+  // Set mounted state
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   // Responsive cards per view
   useEffect(() => {
+    if (!isMounted) return;
+    
     const updateCardsPerView = () => {
       if (window.innerWidth >= 1024) {
         setCardsPerView(3);
@@ -73,7 +89,7 @@ export default function BenefitsCarousel() {
     updateCardsPerView();
     window.addEventListener('resize', updateCardsPerView);
     return () => window.removeEventListener('resize', updateCardsPerView);
-  }, []);
+  }, [isMounted]);
 
   // Navigation handlers
   const goToNext = useCallback(() => {
@@ -138,20 +154,19 @@ export default function BenefitsCarousel() {
             <div 
               className={styles.carouselSlides}
               style={{
-                transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`,
+                transform: isMounted ? `translateX(-${currentIndex * (100 / cardsPerView)}%)` : 'translateX(0)',
+                ['--cards-per-view' as any]: isMounted ? cardsPerView : 3,
               }}
             >
-              {orderedBenefits.map((benefit) => (
+              {orderedBenefits.map((benefit, index) => (
                 <div 
                   key={benefit.id} 
                   className={styles.carouselSlide}
-                  style={{
-                    flex: `0 0 ${100 / cardsPerView}%`,
-                  }}
                 >
                   <BenefitCard 
                     benefit={benefit}
                     isFeatured={FEATURED_IDS.includes(benefit.id)}
+                    index={index}
                   />
                 </div>
               ))}
