@@ -20,7 +20,7 @@ export default function BasesPage() {
 
           <p className={styles.intro}>
             En esta página se encuentran las bases y condiciones completas de
-            la acción denominada “Sorteo Registrarte Conviene”.
+            la acción denominada “Sorteo registrarte conviene”.
           </p>
 
           <Link
@@ -41,9 +41,8 @@ export default function BasesPage() {
               Planteos SAS (en adelante, el <strong>“Organizador”</strong>), con
               domicilio legal en México 478, Moreno, Provincia de Buenos Aires,
               CUIT 30719143608, realiza esta acción denominada{" "}
-              <strong>“Sorteo Registrarte Conviene”</strong> (en adelante, la{" "}
-              <strong>“Acción”</strong>), con el apoyo de la Organización
-              Internacional del Trabajo (OIT).
+              <strong>“Sorteo registrarte conviene”</strong> (en adelante, la{" "}
+              <strong>“Acción”</strong>).
             </p>
 
             <p>
@@ -67,7 +66,7 @@ export default function BasesPage() {
               El plazo de vigencia para participar en la Acción se inicia el{" "}
               <strong>20 de julio de 2026</strong> y finaliza el{" "}
               <strong>3 de agosto de 2026 a las 23:59 horas</strong>. Las
-              encuestas completadas fuera de este período no serán consideradas
+              encuestas completadas fuera de este periodo no serán consideradas
               para la adjudicación de los premios.
             </p>
           </section>
@@ -90,8 +89,8 @@ export default function BasesPage() {
             <p>
               No podrán participar de esta Acción quienes trabajen o mantengan
               una relación de colaboración profesional directa con Planteos
-              SAS, la OIT, la productora de la campaña o la agencia de
-              investigación a cargo de la encuesta, como tampoco sus familiares
+              SAS, la productora de la campaña o la agencia de investigación a
+              cargo de la encuesta, como tampoco sus familiares
               directos hasta el segundo grado de consanguinidad.
             </p>
           </section>
@@ -151,8 +150,8 @@ export default function BasesPage() {
             <ol>
               <li>
                 <strong>Vencimiento:</strong> El saldo de cada orden de compra
-                tiene una vigencia improrrogable de 6 (seis) meses, equivalentes
-                a 180 días corridos, a partir de la fecha de su emisión.
+                tiene una vigencia improrrogable de 6 (seis) meses (180 días
+                corridos) a partir de la fecha de su emisión.
                 Transcurrido dicho plazo, la orden vencerá automáticamente y el
                 saldo no utilizado se perderá sin derecho a reclamo o reembolso
                 alguno.
@@ -160,8 +159,9 @@ export default function BasesPage() {
 
               <li>
                 <strong>Utilización:</strong> Es válida exclusivamente para
-                realizar compras presenciales en las sucursales físicas de
-                supermercados Jumbo dentro de la República Argentina. No está
+                realizar compras presenciales en las sucursales físicas (locales
+                comerciales) de supermercados Jumbo dentro de la República
+                Argentina. No está
                 habilitada para compras online a través del sitio web de Jumbo.
               </li>
 
@@ -270,8 +270,8 @@ export default function BasesPage() {
             <p>
               El Organizador asumirá el costo de cualquier tributo nacional,
               provincial o municipal que grave de manera directa la adjudicación
-              de los premios, incluyendo el impuesto a los premios establecido
-              por la Ley 20.630 y sus modificatorias, liberando al ganador de
+              de los premios, incluyendo el impuesto a los premios (Ley 20.630 y
+              modificatorias), liberando al ganador de
               toda carga impositiva originada para la adjudicación del premio.
             </p>
           </section>
@@ -288,8 +288,8 @@ export default function BasesPage() {
             </p>
 
             <p>
-              Los responsables del tratamiento y almacenamiento de la base de
-              datos personales son Planteos SAS y la OIT. Los datos
+              El responsable del tratamiento y almacenamiento de la base de datos
+              personales es Planteos SAS. Los datos
               identificatorios del sorteo, las respuestas recolectadas en la
               encuesta y la documentación de respaldo de los ganadores se
               conservarán hasta el{" "}
