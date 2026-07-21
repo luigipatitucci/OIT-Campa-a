@@ -1,9 +1,9 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 export const metadata = {
-  title: "Bases y condiciones | Registrarte Conviene",
+  title: "Bases y condiciones | Registrar te Conviene",
   description:
-    "Bases y condiciones del sorteo y encuesta de opinión Registrarte Conviene.",
+    "Bases y condiciones del sorteo y encuesta de opinión Registrar te Conviene.",
 };
 
 export default function BasesPage() {
@@ -11,7 +11,7 @@ export default function BasesPage() {
     <main className={styles.container}>
       <div className={styles.wrapper}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Registrarte Conviene</p>
+          <p className={styles.eyebrow}>Registrar te Conviene</p>
 
           <h1>
             Bases y condiciones del sorteo
@@ -20,7 +20,7 @@ export default function BasesPage() {
 
           <p className={styles.intro}>
             En esta página se encuentran las bases y condiciones completas de
-            la acción denominada “Sorteo registrarte conviene”.
+            la acción denominada “Sorteo registrar te conviene”.
           </p>
 
           <Link
@@ -41,7 +41,7 @@ export default function BasesPage() {
               Planteos SAS (en adelante, el <strong>“Organizador”</strong>), con
               domicilio legal en México 478, Moreno, Provincia de Buenos Aires,
               CUIT 30719143608, realiza esta acción denominada{" "}
-              <strong>“Sorteo registrarte conviene”</strong> (en adelante, la{" "}
+              <strong>“Sorteo registrar te conviene”</strong> (en adelante, la{" "}
               <strong>“Acción”</strong>).
             </p>
 
